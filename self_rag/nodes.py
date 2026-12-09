@@ -102,7 +102,10 @@ def create_nodes(retriever, llm, chains):
             "question": state["question"],
             "answer": state["answer"],
         })
-        return {"isuse": result.isuse, "use_reason": result.reason}
+        return {
+            "isuse": "useful" if result.isuse else "not_useful",
+            "use_reason": result.reason,
+        }
 
     def no_answer_found(state: SelfRAGState):
         return {"answer": "No relevant Answer Found!"}
