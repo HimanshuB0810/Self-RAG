@@ -30,7 +30,9 @@ class IsSUPDecision(BaseModel):
 
 
 class IsUSEDecision(BaseModel):
-    isuse: Literal["useful", "not_useful"]
+    isuse: bool = Field(
+        description="Whether the answer is useful and directly addresses the question."
+    )
     reason: str = Field(description="Short reason in one line.")
 
 
@@ -193,10 +195,11 @@ Return only the revised answer, without explaining the revision process.
         (
             "system",
             "Judge whether the answer actually addresses the question. "
-            "Return useful when it directly answers or provides the requested "
-            "specific information. Return not_useful when generic, off-topic, "
-            "or only related background. Do not use outside knowledge and do "
-            "not re-check grounding. Return JSON with isuse and a one-line reason.",
+            "Set isuse to true when it directly answers or provides the requested "
+            "specific information. Set isuse to false when generic, off-topic, "
+            "or only related background. The isuse value MUST be a JSON boolean "
+            "(true or false), never a string. Do not use outside knowledge and "
+            "do not re-check grounding. Return JSON with isuse and a one-line reason.",
         ),
         ("human", "Question:\n{question}\n\nAnswer:\n{answer}"),
     ])
