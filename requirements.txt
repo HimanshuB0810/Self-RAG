@@ -1,0 +1,13 @@
+streamlit
+python-dotenv
+pypdf
+langchain
+langchain-community
+langchain-core
+langchain-text-splitters
+langchain-groq
+langchain-google-genai
+langgraph
+faiss-cpu
+tavily-python
+pydantic
